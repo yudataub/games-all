@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- kt-generated: catalog-kit/build_games_all.py | 412519cec3aea388 | הדף נבנה מסקריפט. לא עורכים כאן: עורכים במחולל ומריצים אותו -->
+<!-- kt-generated: catalog-kit/build_games_all.py | 2cd17ce366af4721 | הדף נבנה מסקריפט. לא עורכים כאן: עורכים במחולל ומריצים אותו -->
 <html lang="he" dir="rtl">
 <head><link rel="icon" type="image/png" sizes="32x32" href="https://www.kol-toda.co.il/icons/site-32.png"><link rel="apple-touch-icon" href="https://www.kol-toda.co.il/icons/site-180.png">
 <meta charset="utf-8">
@@ -134,7 +134,7 @@ function render(){
   const gc={};base.forEach(x=>gc[x[4]]=(gc[x[4]]||0)+1);
   const gs=Object.keys(gc).map(Number).sort((a,b)=>a-b);   // games.json lists the groups in their order
   $("groups").innerHTML=t&&gs.length>1?'<button data-g="-1" class="'+(cur.g<0?"on":"")+'">הכול<i>'+base.length.toLocaleString("he")+'</i></button>'+gs.map(g=>'<button data-g="'+g+'" class="'+(cur.g===g?"on":"")+'">'+esc(D.groups[g])+'<i>'+gc[g].toLocaleString("he")+'</i></button>').join(""):"";
-  const kb=base.filter(x=>cur.g<0||x[4]===cur.g),kc=[0,0,0];kb.forEach(x=>kc[x[2]]++);
+  const k0=cur.k;cur.k=-1;const kb=rows(),kc=[0,0,0];cur.k=k0;kb.forEach(x=>kc[x[2]]++);   // the kinds count what is shown (also a search)
   $("kinds").innerHTML='<button data-k="-1" class="'+(cur.k<0?"on":"")+'">כל הסוגים</button>'+D.kinds.map((k,i)=>kc[i]?'<button data-k="'+i+'" class="'+(cur.k===i?"on":"")+'">'+k[2]+' '+k[1]+'<i>'+kc[i].toLocaleString("he")+'</i></button>':"").join("");
   const r=rows();
   $("count").textContent=r.length?r.length.toLocaleString("he")+" משחקים":"";
